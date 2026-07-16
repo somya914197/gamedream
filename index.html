@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdict of Shadows: รอยร้าวในคฤหาสน์กระจก</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+    :root{
+      --bg:#050505;--panel:#101010;--panel2:#171717;--line:#3b0a0a;--red:#991b1b;
+      --red2:#ef4444;--blue:#2563eb;--text:#d1d5db;--muted:#777;--gold:#d6b26e;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:'Sarabun',sans-serif;background:
+    radial-gradient(circle at top,#190505 0,#070707 32%,#020202 100%);color:var(--text);min-height:100vh}
+    button{font-family:inherit}.app{width:min(980px,100%);margin:auto;padding:18px}.hidden{display:none!important}
+    .screen{min-height:calc(100vh - 36px);display:flex;align-items:center;justify-content:center}
+    .panel{background:linear-gradient(180deg,rgba(24,24,24,.97),rgba(8,8,8,.97));border:1px solid var(--line);
+      box-shadow:0 0 35px rgba(100,0,0,.22);border-radius:18px;padding:28px;width:100%}
+    .start{text-align:center;max-width:720px}.title{font-size:clamp(34px,7vw,70px);letter-spacing:.14em;color:#a81616;
+      text-shadow:0 0 22px rgba(255,0,0,.28);margin:0}.subtitle{color:#777;font-style:italic;font-size:clamp(16px,3vw,22px)}
+    .quote{color:#8b8b8b;line-height:1.85;max-width:650px;margin:22px auto}.btn{border:1px solid #5f1010;background:#3b0808;color:#eee;
+      padding:13px 18px;border-radius:10px;cursor:pointer;transition:.2s;font-weight:600}.btn:hover{transform:translateY(-1px);background:#671010}
+    .btn.gray{background:#202020;border-color:#444}.btn.gray:hover{background:#333}.btn.gold{background:#4a3514;border-color:#92703d}.btn.full{width:100%}
+    .stack{display:grid;gap:12px}.warning h2,.section-title{color:#dc2626;border-bottom:1px solid #5e0b0b;padding-bottom:10px}
+    .warning p,.instructions{line-height:1.8}.game{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+    .sidebar{position:sticky;top:18px}.stat{border:1px solid #222;background:#080808;border-radius:10px;padding:10px;margin-bottom:10px}
+    .stat-head{font-size:12px;display:flex;justify-content:space-between;margin-bottom:7px}.bar{height:10px;background:#222;border-radius:20px;overflow:hidden}
+    .bar>div{height:100%;transition:width .35s ease}.hp{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}.heart{background:linear-gradient(90deg,#7f1d1d,#ef4444)}
+    .suspects{display:grid;gap:8px;margin-top:14px}.suspect{background:#151515;border:1px solid #333;color:#bbb;padding:10px;border-radius:9px;text-align:left;cursor:pointer}
+    .suspect.active{border-color:#a81616;color:#fff;background:#250909}.suspect small{display:block;color:#686868;margin-top:3px}
+    .main-card{min-height:620px}.scene{border:1px solid #2b2b2b;background:linear-gradient(135deg,#121212,#080808);border-radius:12px;padding:18px;margin-bottom:14px}
+    .character{font-size:22px;color:#e5e7eb;margin:0 0 5px}.role{color:#777;font-size:13px}.dialogue{font-size:17px;line-height:1.85;font-style:italic;min-height:110px}
+    .choices{display:grid;gap:10px}.choice{background:#141414;border:1px solid #333;color:#ddd;padding:13px 14px;text-align:left;border-radius:10px;cursor:pointer;line-height:1.45}
+    .choice:hover{background:#250909;border-color:#8b1a1a}.choice:disabled{opacity:.45;cursor:not-allowed}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .clue-box{margin-top:14px;border:1px solid #49381c;background:#171207;border-radius:10px;padding:12px}.clue-box h3{color:var(--gold);margin:0 0 8px}
+    .clues{display:grid;gap:6px;font-size:13px}.clue{color:#cdb889}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;border:1px solid #6e1515;
+      padding:12px 18px;border-radius:10px;box-shadow:0 8px 35px #000;z-index:10;animation:fade .3s}.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+    .modal-card{width:min(680px,100%);max-height:90vh;overflow:auto}.evidence-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.evidence{border:1px solid #373737;background:#141414;padding:12px;border-radius:10px;cursor:pointer}
+    .evidence.selected{border-color:#b99150;background:#2a2110}.ending{text-align:center}.ending .big{font-size:48px;color:#b91c1c}.ending p{line-height:1.8}.badge{display:inline-block;padding:4px 9px;border-radius:30px;background:#241010;color:#ef9b9b;font-size:12px}
+    .case-progress{display:flex;justify-content:space-between;font-size:12px;color:#777;margin-top:8px}.log{font-size:12px;color:#777;max-height:120px;overflow:auto;border-top:1px solid #222;margin-top:12px;padding-top:8px}
+    @keyframes fade{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+    @media(max-width:760px){.game{grid-template-columns:1fr}.sidebar{position:static}.main-card{min-height:auto}.evidence-grid{grid-template-columns:1fr}.panel{padding:18px}.title{letter-spacing:.07em}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section id="startScreen" class="screen">
+    <div class="panel start">
+      <div class="badge">Psychological Investigation Game</div>
+      <h1 class="title">VERDICT OF SHADOWS</h1>
+      <p class="subtitle">“คดีฆาตกรรมอคินทร์: รอยร้าวในคฤหาสน์กระจก”</p>
+      <p class="quote">ท่ามกลางคฤหาสน์ที่มืดมิดและกระจกที่สะท้อนความลับ คุณคือผู้สืบสวนเพียงหนึ่งเดียวที่ต้องกระชากหน้ากากฆาตกรออกจากคำโกหก ก่อนจิตใจของคุณจะแตกสลายไปเสียก่อน</p>
+      <p style="font-size:12px;color:#8b8b8b;border:1px solid #333;padding:10px;border-radius:9px">ตัวละคร ชื่อ เหตุการณ์ และสถานที่ทั้งหมดในเกมนี้เป็นเรื่องสมมติ จัดทำขึ้นเพื่อความบันเทิงเท่านั้น ไม่มีความเกี่ยวข้องกับบุคคลหรือเหตุการณ์จริง</p>
+      <div class="stack" style="max-width:380px;margin:auto">
+        <button class="btn" onclick="showScreen('warningScreen')">เริ่มคดี</button>
+        <button class="btn gray" onclick="showScreen('instructionScreen')">วิธีเล่น</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="warningScreen" class="screen hidden">
+    <div class="panel warning" style="max-width:700px;text-align:center">
+      <h2>คำเตือนแห่งความมืด</h2>
+      <p>“สถานที่แห่งนี้ถูกฉาบด้วยความอำมหิตและจิตวิทยาที่บิดเบี้ยว สิ่งที่คุณกำลังจะเผชิญไม่ใช่เพียงฆาตกรรม แต่คือด้านมืดของจิตใจมนุษย์ หากพร้อมจะมองลึกลงไปในกระจกที่แตกสลาย จงอย่าหันหลังกลับ”</p>
+      <button class="btn full" onclick="startGame()">ยอมรับและก้าวเข้าสู่คดี</button>
+    </div>
+  </section>
+
+  <section id="instructionScreen" class="screen hidden">
+    <div class="panel" style="max-width:760px">
+      <h2 class="section-title">ระเบียบการสืบสวน</h2>
+      <div class="instructions">
+        <ol>
+          <li>เลือกผู้ต้องสงสัยและตั้งคำถามเชิงจิตวิทยา</li>
+          <li>คำถามที่จี้จุดสำคัญจะเพิ่ม “จังหวะหัวใจ” และอาจเปิดเผยหลักฐาน</li>
+          <li>คำถามที่หลงประเด็นจะลด “จิตวิญญาณ” หรือ HP</li>
+          <li>สอบสวนให้ครบเพื่อสะสมหลักฐาน แล้วจึงกด “ชี้ตัวฆาตกร”</li>
+          <li>ต้องเลือกทั้งฆาตกรและหลักฐานมัดตัวให้ถูกต้อง</li>
+        </ol>
+      </div>
+      <button class="btn gray full" onclick="showScreen('startScreen')">กลับหน้าหลัก</button>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <div class="game">
+      <aside class="panel sidebar">
+        <div class="stat"><div class="stat-head"><span style="color:#60a5fa">จิตวิญญาณ (HP)</span><span id="hpText">100</span></div><div class="bar"><div id="hpBar" class="hp" style="width:100%"></div></div></div>
+        <div class="stat"><div class="stat-head"><span style="color:#ef4444">จังหวะหัวใจเป้าหมาย</span><span id="heartText">0</span></div><div class="bar"><div id="heartBar" class="heart" style="width:0%"></div></div></div>
+        <div class="case-progress"><span>คำถามแล้ว</span><span id="askedCount">0</span></div>
+        <div class="suspects" id="suspectButtons"></div>
+        <button class="btn gold full" style="margin-top:12px" onclick="openAccusation()">ชี้ตัวฆาตกร</button>
+        <button class="btn gray full" style="margin-top:8px" onclick="restartGame()">เริ่มคดีใหม่</button>
+        <div class="log" id="eventLog"></div>
+      </aside>
+
+      <main class="panel main-card">
+        <div class="scene">
+          <h2 id="characterName" class="character"></h2>
+          <div id="characterRole" class="role"></div>
+          <p id="dialogue" class="dialogue"></p>
+        </div>
+        <div id="choices" class="choices"></div>
+        <div class="controls">
+          <button class="btn gray" onclick="shuffleQuestions()">เปลี่ยนชุดคำถาม</button>
+          <button class="btn" onclick="pressFurther()">กดดันต่อ</button>
+        </div>
+        <div class="clue-box">
+          <h3>หลักฐานที่ค้นพบ</h3>
+          <div id="clueList" class="clues">ยังไม่มีหลักฐานที่ชัดเจน</div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section id="endingScreen" class="screen hidden">
+    <div class="panel ending" style="max-width:760px">
+      <div id="endingIcon" class="big">⚖</div>
+      <h2 id="endingTitle"></h2>
+      <p id="endingText"></p>
+      <div id="endingScore" class="clue-box"></div>
+      <button class="btn full" onclick="restartGame()">เปิดแฟ้มคดีอีกครั้ง</button>
+    </div>
+  </section>
+</div>
+
+<div id="accusationModal" class="modal hidden">
+  <div class="panel modal-card">
+    <h2 class="section-title">บทสรุปคดี</h2>
+    <p>เลือกผู้ที่คุณเชื่อว่าเป็นฆาตกร และหลักฐานสำคัญที่ใช้มัดตัว</p>
+    <h3>ผู้ต้องสงสัย</h3>
+    <div id="accuseSuspects" class="evidence-grid"></div>
+    <h3>หลักฐานมัดตัว</h3>
+    <div id="accuseEvidence" class="evidence-grid"></div>
+    <div class="controls">
+      <button class="btn" style="flex:1" onclick="submitAccusation()">อ่านคำพิพากษา</button>
+      <button class="btn gray" onclick="closeAccusation()">กลับไปสอบสวน</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const suspects = {
+  Thaman:{name:'นพ.ธามัน วรเวช',role:'แพทย์ประจำตระกูล — สุขุม เย็นชา และรู้เรื่องพิษมากกว่าทุกคน',intro:'หมอธามันนั่งนิ่งหลังโต๊ะไม้ดำ เขามองคุณเหมือนกำลังวินิจฉัยโรคที่ไม่มีวันรักษาหาย',questions:[
+    ['ทำไมคุณถึงไม่พยายามปั๊มหัวใจอคินทร์ทันที ทั้งที่เขาเพิ่งหยุดหายใจ?','ผมวิเคราะห์แล้วว่าร่างกายเขาไม่ตอบสนอง หรือคุณอยากให้ผมปั๊มหัวใจศพเพื่อแสดงละคร?',20,0,'เวลาเสียชีวิตไม่ตรงกับคำให้การของหมอ'],
+    ['ทำไมรอยเข็มที่คอจึงมีสารชนิดเดียวกับยาในกระเป๋าแพทย์ของคุณ?','นั่นคือตัวอย่างสำหรับวิจัย คุณกำลังกล่าวหาผมเพียงเพราะผมเป็นหมอหรือ?',28,0,'สารพิษชนิดเดียวกับยาในกระเป๋าแพทย์'],
+    ['ทำไมคุณจึงลบประวัติการแชททั้งหมดหลังเกิดเหตุ?','ความลับของคนไข้เป็นเรื่องส่วนตัว คุณไม่มีสิทธิ์ละเมิดความเป็นส่วนตัวของผม',22,0,'ประวัติการสนทนาถูกลบหลังเกิดเหตุ'],
+    ['คุณมีความสัมพันธ์ลึกซึ้งกับคุณหญิงรินรดาใช่ไหม?','ไร้สาระ อย่าเอาเรื่องส่วนตัวมาโยงกับคดีฆาตกรรม',0,22,null],
+    ['มีข่าวว่าคุณติดหนี้พนันก้อนโต จริงไหม?','ข่าวโคมลอย คุณกำลังทำให้ผมดูแย่เพื่อเบี่ยงประเด็น',0,24,null],
+    ['คืนเกิดเหตุ คุณขึ้นไปบนห้องท่านชายก่อนใครใช่หรือไม่?','ผมขึ้นไปตรวจความดันตามปกติ การตรวจคนไข้กลายเป็นความผิดตั้งแต่เมื่อไร?',25,0,'หมอธามันอยู่กับผู้ตายเป็นคนสุดท้าย'],
+    ['อุปกรณ์ทางการแพทย์ในห้องทำงานหายไปหนึ่งชิ้น มันคืออะไร?','คุณบุกรุกห้องทำงานผมหรือ? ผมจะฟ้องคุณ',12,10,'เข็มฉีดยาหนึ่ง支หายจากชุดเครื่องมือ'],
+    ['คุณได้รับเงินลับจากประกันชีวิตของอคินทร์หรือไม่?','หาหลักฐานการโอนมาให้ได้ก่อน แล้วค่อยกล่าวหาผม',16,4,'บัญชีลับเชื่อมโยงกับกรมธรรม์ของผู้ตาย']
+  ]},
+  Rinrada:{name:'คุณหญิงรินรดา อัครเมธา',role:'ภรรยาของผู้ตาย — ทายาทผู้มีแรงจูงใจด้านมรดก',intro:'รินรดายกถ้วยชาขึ้นช้า ๆ รอยยิ้มของเธอสะท้อนอยู่บนกระจกแตกด้านหลัง',questions:[
+    ['รอยขีดข่วนบนคอเกิดจากการต่อสู้กับอคินทร์หรือไม่?','เครื่องประดับเพชรของฉันบาด สนใจเรื่องที่มีสาระกว่านี้เถอะ',18,0,'รอยขีดข่วนเกิดในคืนเกิดเหตุ'],
+    ['คุณลบพินัยกรรมฉบับใหม่ที่อคินทร์เขียนไว้ใช่ไหม?','นั่นเป็นเอกสารส่วนตัวของตระกูล ถ้าสงสัยก็ไปหาหลักฐานมา',25,0,'พินัยกรรมฉบับใหม่หายจากห้องทำงาน'],
+    ['การตายของอคินทร์ทำให้คุณได้ครอบครองคฤหาสน์เพียงผู้เดียวใช่ไหม?','ถ้าเขาไม่อยู่ ชีวิตฉันก็สงบขึ้น นั่นไม่ใช่คำสารภาพ',26,0,'รินรดาได้รับผลประโยชน์จากมรดก'],
+    ['ทำไมคุณดูมีชัยเมื่อเห็นร่างของเขา?','ในที่สุดความวุ่นวายก็จบลง ฉันต้องบริหารทุกอย่างต่อ',20,0,null],
+    ['คุณจ้างคนรับใช้ให้จับตาอคินทร์หรือไม่?','ฉันมีสิทธิ์ดูแลบ้านของฉัน อย่ามาแส่เรื่องภายใน',0,22,null],
+    ['คุณทะเลาะกับอคินทร์เรื่องมรดกเมื่อวานนี้?','สามีภรรยาทะเลาะกันเป็นเรื่องปกติ อย่าเอาไปปนกับฆาตกรรม',0,20,null],
+    ['เสียงแก้วแตกในห้องคุณก่อนเกิดเหตุคืออะไร?','ฉันทำแจกันตก แค่นั้นเอง',15,0,'พบเศษแก้วจากขวดยาในห้องรินรดา'],
+    ['เหตุใดจึงไม่ยอมให้ตรวจ DNA บนเสื้อผ้า?','ฉันเป็นผู้หญิงมีเกียรติ คุณไม่มีสิทธิ์แตะต้องเสื้อผ้าฉัน',18,2,'มีคราบสารเคมีบนแขนเสื้อรินรดา']
+  ]},
+  Phaka:{name:'ผกา',role:'หัวหน้าคนรับใช้ — พยานผู้หวาดกลัวและซ่อนความจริงบางส่วน',intro:'ผกากำชายผ้ากันเปื้อนแน่น มือของเธอสั่นทุกครั้งที่ได้ยินชื่อหมอธามัน',questions:[
+    ['ทำไมมือของคุณจึงมีคราบเลือด ทั้งที่บอกว่าไม่ได้แตะต้องศพ?','ดิฉันเข้าไปทำความสะอาดรอยเท้า ท่านชายจ้องดิฉันอยู่แบบนั้น ดิฉันกลัวจริง ๆ',22,0,'ผกาลบรอยเท้าบางส่วนออกจากที่เกิดเหตุ'],
+    ['ใครสั่งให้คุณปิดไฟทุกดวงในห้องโถงก่อนเกิดเหตุ?','หมอธามันบอกว่าท่านชายอยากพักผ่อน ดิฉันจึงทำตาม',30,0,'หมอธามันสั่งปิดไฟก่อนเกิดเหตุ'],
+    ['คุณเป็นคนเตรียมน้ำชาที่มีพิษใช่ไหม?','ดิฉันทำตามหน้าที่ แต่มีคนบังคับให้ใส่ขวดเล็กลงไป ถ้าไม่ทำ เขาจะฆ่าดิฉัน',30,0,'ผกาถูกบังคับให้ผสมสารในน้ำชา'],
+    ['หมอธามันเคยใช้มีดผ่าตัดข่มขู่คุณหรือไม่?','เขาเอาเครื่องมือแตะที่คอ แล้วบอกว่าถ้าพูดจะฆ่าดิฉันทิ้ง',30,0,'ผกาถูกหมอธามันข่มขู่ให้ปิดปาก'],
+    ['ทำไมคุณไม่ร้องขอความช่วยเหลือเมื่อเห็นเหตุการณ์?','ดิฉันกลัวค่ะ ทุกประตูถูกล็อก และโทรศัพท์ถูกเก็บไป',10,5,null],
+    ['คุณขโมยเครื่องเพชรของคุณหญิงรินรดาหรือไม่?','ไม่จริงค่ะ ดิฉันไม่เคยแตะต้องของมีค่า',0,24,null],
+    ['ใครนำร่างของอคินทร์ไปไว้ในห้องสมุด?','หมอธามันลากร่างไป ส่วนดิฉันถูกสั่งให้เช็ดพื้น',30,0,'หมอธามันเคลื่อนย้ายศพเพื่อจัดฉาก'],
+    ['คุณเห็นอะไรในกระจกก่อนมันแตก?','ดิฉันเห็นเงาหมอยกเข็มขึ้น แล้วคุณหญิงยืนอยู่ที่ประตู แต่เธอวิ่งหนีไป',28,0,'เงาสะท้อนยืนยันว่าหมอถือเข็มฉีดยา']
+  ]},
+  Chalita:{name:'ชลิตา รัฐภูมิ',role:'นักกฎหมายประจำตระกูล — สุขุม รอบคอบ และควบคุมระบบเอกสารทั้งหมด',intro:'ชลิตาวางแฟ้มคดีลงอย่างเป็นระเบียบ สีหน้าของเธอนิ่งสนิท แต่ปลายนิ้วกลับเคาะโต๊ะถี่ขึ้นเมื่อคุณกล่าวถึงพินัยกรรม',questions:[
+    ['คุณเป็นคนตรวจแก้พินัยกรรมฉบับสุดท้ายของอคินทร์ใช่ไหม?','ฉันตรวจเพียงรูปแบบทางกฎหมาย ไม่ได้มีสิทธิ์เปลี่ยนเนื้อหาแม้แต่คำเดียว',20,0,'ชลิตาเข้าถึงพินัยกรรมฉบับสุดท้ายก่อนเกิดเหตุ'],
+    ['เหตุใดไฟล์กล้องวงจรปิดเวลา 22.17 น. จึงถูกลบด้วยบัญชีผู้ดูแลของคุณ?','บัญชีของฉันอาจถูกขโมยรหัสผ่าน ใครในบ้านก็เข้าถึงเครื่องนั้นได้',32,0,'บัญชีของชลิตาถูกใช้ลบภาพกล้องเวลา 22.17 น.'],
+    ['ทำไมลายนิ้วมือของคุณจึงอยู่บนเข็มฉีดยาในห้องสมุด?','ฉันเคยจับมันตอนช่วยจัดแฟ้มเวชภัณฑ์ หลักฐานนั้นไม่ได้พิสูจน์ว่าฉันใช้มันกับอคินทร์',38,0,'เข็มฉีดยามีลายนิ้วมือและ DNA ของชลิตา'],
+    ['โทรศัพท์ของคุณเชื่อมต่อระบบรักษาความปลอดภัยก่อนเกิดเหตุสามนาที เพราะอะไร?','ฉันตรวจระบบตามหน้าที่ อคินทร์สั่งให้ฉันดูแลการเข้าถึงข้อมูลทั้งหมด',28,0,'โทรศัพท์ชลิตาเชื่อมต่อระบบรักษาความปลอดภัยก่อนเกิดเหตุ'],
+    ['คุณรู้ได้อย่างไรว่าศพอยู่ในห้องสมุด ทั้งที่ตำรวจยังไม่ประกาศสถานที่พบศพ?','ฉัน...เดาจากเสียงคนวิ่งไปทางนั้น ทุกคนในบ้านก็น่าจะรู้เหมือนกัน',42,0,'ชลิตารู้ตำแหน่งศพก่อนตำรวจเปิดเผย'],
+    ['คุณยักยอกเงินจากกองทรัพย์สินของตระกูลใช่ไหม?','เป็นข้อกล่าวหาที่ร้ายแรง คุณมีหลักฐานทางบัญชีหรือแค่พยายามทำให้ฉันเสียสมาธิ?',0,24,null],
+    ['คุณกับหมอธามันวางแผนร่วมกันหรือไม่?','ฉันแทบไม่คุยกับเขานอกเวลางาน การโยงคนสองคนเข้าด้วยกันไม่ใช่หลักฐาน',0,20,null],
+    ['ประวัติการค้นหาเรื่องพิษที่ตรวจพบยากในคอมพิวเตอร์ของคุณหมายความว่าอย่างไร?','ฉันค้นเพื่อเตรียมคดีของลูกความรายหนึ่ง คุณกำลังตีความงานกฎหมายเป็นแรงจูงใจฆาตกรรม',35,0,'พบประวัติการค้นหาพิษที่ตรวจพบยากในเครื่องของชลิตา'],
+    ['อคินทร์กำลังจะเปิดโปงการยักยอกและปลดคุณออกจากตำแหน่งใช่ไหม?','เขาขู่ทุกคนเป็นประจำ คำขู่ของคนไร้เหตุผลไม่ได้หมายความว่าฉันต้องฆ่าเขา',36,0,'อคินทร์เตรียมเปิดโปงและปลดชลิตาออกจากตำแหน่ง'],
+    ['บัญชีลับที่รับเงินก่อนเกิดเหตุหนึ่งวันเป็นของคุณหรือไม่?','ฉันไม่ตอบคำถามทางการเงินโดยไม่มีหมายค้น',30,0,'พบบัญชีลับเชื่อมโยงกับชลิตาก่อนวันเกิดเหตุ']
+  ]}
+};
+
+const evidenceOptions=[
+  'เข็มฉีดยามีลายนิ้วมือและ DNA ของชลิตา',
+  'บัญชีของชลิตาถูกใช้ลบภาพกล้องเวลา 22.17 น.',
+  'ชลิตารู้ตำแหน่งศพก่อนตำรวจเปิดเผย',
+  'พบประวัติการค้นหาพิษที่ตรวจพบยากในเครื่องของชลิตา',
+  'สารพิษชนิดเดียวกับยาในกระเป๋าแพทย์',
+  'พินัยกรรมฉบับใหม่ที่หายไป'
+];
+let state={hp:100,heart:0,target:'Thaman',asked:new Set(),clues:new Set(),questionOffset:0,selectedSuspect:null,selectedEvidence:null,log:[]};
+
+function showScreen(id){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function startGame(){state={hp:100,heart:0,target:'Thaman',asked:new Set(),clues:new Set(),questionOffset:0,selectedSuspect:null,selectedEvidence:null,log:[]};showScreen('gameScreen');renderSuspects();selectTarget('Thaman');updateUI();}
+function restartGame(){closeAccusation();startGame()}
+function renderSuspects(){const box=document.getElementById('suspectButtons');box.innerHTML='';Object.entries(suspects).forEach(([id,s])=>{const b=document.createElement('button');b.className='suspect'+(id===state.target?' active':'');b.innerHTML=`<b>${s.name}</b><small>${s.role.split('—')[0]}</small>`;b.onclick=()=>selectTarget(id);box.appendChild(b)})}
+function selectTarget(id){state.target=id;state.heart=0;document.getElementById('characterName').textContent=suspects[id].name;document.getElementById('characterRole').textContent=suspects[id].role;document.getElementById('dialogue').textContent=suspects[id].intro;renderSuspects();renderQuestions();updateUI()}
+function renderQuestions(){const q=suspects[state.target].questions;const available=q.map((x,i)=>({x,i})).filter(o=>!state.asked.has(state.target+'-'+o.i));const rotated=[...available.slice(state.questionOffset),...available.slice(0,state.questionOffset)].slice(0,4);const box=document.getElementById('choices');box.innerHTML='';if(!rotated.length){box.innerHTML='<div class="choice" style="cursor:default">คุณสอบสวนประเด็นสำคัญของบุคคลนี้ครบแล้ว ลองเปลี่ยนผู้ต้องสงสัยหรือชี้ตัวฆาตกร</div>';return}rotated.forEach(({x,i})=>{const b=document.createElement('button');b.className='choice';b.textContent=x[0];b.onclick=()=>askQuestion(i);box.appendChild(b)})}
+function askQuestion(index){const item=suspects[state.target].questions[index];const key=state.target+'-'+index;if(state.asked.has(key))return;state.asked.add(key);state.heart=Math.min(100,state.heart+item[2]);state.hp=Math.max(0,state.hp-item[3]);document.getElementById('dialogue').textContent='“'+item[1]+'”';if(item[4]&&item[2]>=20){state.clues.add(item[4]);toast('ค้นพบหลักฐานใหม่');addLog('พบหลักฐาน: '+item[4])}else if(item[3]>0){toast('คุณหลงประเด็น — HP ลดลง '+item[3]);addLog('สอบสวนผิดทาง HP -'+item[3])}else{addLog('ผู้ต้องสงสัยยังไม่เผยข้อมูลสำคัญ')}
+updateUI();renderQuestions();if(state.hp<=0)setTimeout(()=>endGame(false,'จิตใจของคุณแตกสลายก่อนความจริงจะเปิดเผย ฆาตกรใช้คำโกหกทำลายการสืบสวนจนสิ้น'),500)}
+function shuffleQuestions(){const n=suspects[state.target].questions.length;state.questionOffset=(state.questionOffset+3)%Math.max(1,n);renderQuestions();toast('เปลี่ยนประเด็นการสอบสวนแล้ว')}
+function pressFurther(){if(state.heart>=70){const special={Thaman:'เหงื่อเม็ดเล็กปรากฏบนขมับของหมอ เขาเผลอพึมพำว่า “เข็มนั้นไม่ควรทิ้งรอย...”',Rinrada:'รินรดาหลบสายตาและยอมรับว่าเธอเห็นหมอธามันออกจากห้อง แต่กลัวถูกโยงเรื่องพินัยกรรม',Phaka:'ผกาหลั่งน้ำตาและยืนยันว่าเธอเห็นหมอธามันฉีดยาเข้าที่คอของอคินทร์',Chalita:'ชลิตาเผลอพูดว่า “ฉันลบแค่ช่วงที่เข็มตกลงพื้น...” ก่อนหยุดนิ่งเมื่อรู้ว่าตนเองเปิดเผยรายละเอียดที่ไม่มีผู้บริสุทธิ์คนใดควรรู้'}[state.target];document.getElementById('dialogue').textContent=special;state.clues.add(state.target==='Chalita'?'ชลิตารู้ตำแหน่งศพก่อนตำรวจเปิดเผย':(state.target==='Thaman'||state.target==='Phaka'?'คำให้การเกี่ยวกับเข็มฉีดยา':'พยานแวดล้อมหักล้างคำโกหก'));state.heart=Math.max(20,state.heart-45);addLog('กดดันสำเร็จและได้คำให้การเพิ่มเติม');toast('การกดดันสำเร็จ')}else{state.hp=Math.max(0,state.hp-12);document.getElementById('dialogue').textContent='ผู้ต้องสงสัยตั้งสติได้และย้อนถามถึงความน่าเชื่อถือของคุณ การกดดันที่ไร้จังหวะทำให้คุณเสียเปรียบ';addLog('กดดันเร็วเกินไป HP -12');toast('จังหวะหัวใจยังต่ำเกินไป');if(state.hp<=0)setTimeout(()=>endGame(false,'คุณสูญเสียการควบคุมการสอบสวน และความจริงถูกฝังไว้ในคฤหาสน์'),400)}updateUI();renderClues()}
+function updateUI(){document.getElementById('hpBar').style.width=state.hp+'%';document.getElementById('heartBar').style.width=state.heart+'%';document.getElementById('hpText').textContent=state.hp;document.getElementById('heartText').textContent=state.heart;document.getElementById('askedCount').textContent=state.asked.size;renderClues();document.getElementById('eventLog').innerHTML=state.log.slice(-6).reverse().map(x=>'• '+x).join('<br>')}
+function renderClues(){const box=document.getElementById('clueList');box.innerHTML=state.clues.size?[...state.clues].map(x=>`<div class="clue">◆ ${x}</div>`).join(''):'ยังไม่มีหลักฐานที่ชัดเจน'}
+function addLog(t){state.log.push(t)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
+function openAccusation(){document.getElementById('accusationModal').classList.remove('hidden');state.selectedSuspect=null;state.selectedEvidence=null;const sbox=document.getElementById('accuseSuspects');sbox.innerHTML='';Object.entries(suspects).forEach(([id,s])=>{const d=document.createElement('div');d.className='evidence';d.textContent=s.name;d.onclick=()=>{state.selectedSuspect=id;[...sbox.children].forEach(x=>x.classList.remove('selected'));d.classList.add('selected')};sbox.appendChild(d)});const ebox=document.getElementById('accuseEvidence');ebox.innerHTML='';evidenceOptions.forEach(e=>{const d=document.createElement('div');d.className='evidence';d.innerHTML=`${e}<br><small style="color:${state.clues.has(e)?'#cdb889':'#666'}">${state.clues.has(e)?'ค้นพบแล้ว':'ยังไม่ยืนยัน'}</small>`;d.onclick=()=>{state.selectedEvidence=e;[...ebox.children].forEach(x=>x.classList.remove('selected'));d.classList.add('selected')};ebox.appendChild(d)})}
+function closeAccusation(){document.getElementById('accusationModal').classList.add('hidden')}
+function submitAccusation(){
+  if(!state.selectedSuspect||!state.selectedEvidence){toast('ต้องเลือกผู้ต้องสงสัยและหลักฐาน');return}
+  const correctSuspect=state.selectedSuspect==='Chalita';
+  const decisiveEvidence=[
+    'เข็มฉีดยามีลายนิ้วมือและ DNA ของชลิตา',
+    'บัญชีของชลิตาถูกใช้ลบภาพกล้องเวลา 22.17 น.',
+    'ชลิตารู้ตำแหน่งศพก่อนตำรวจเปิดเผย',
+    'พบประวัติการค้นหาพิษที่ตรวจพบยากในเครื่องของชลิตา'
+  ];
+  const correctEvidence=decisiveEvidence.includes(state.selectedEvidence);
+  const evidenceFound=state.clues.has(state.selectedEvidence);
+  closeAccusation();
+  if(correctSuspect&&correctEvidence&&evidenceFound){
+    endGame(true,'ชลิตา รัฐภูมิ คือผู้วางแผนฆาตกรรม เธอขโมยสารพิษจากกระเป๋าแพทย์ ผสมลงในน้ำชา แล้วฉีดสารเพิ่มเข้าที่คอของอคินทร์ ก่อนลบภาพกล้องและย้ายศพไปยังห้องสมุดเพื่อโยนความผิดให้หมอธามัน แรงจูงใจคืออคินทร์กำลังจะเปิดโปงการยักยอกเงินและปลดเธอออกจากตำแหน่ง เมื่อถูกเผชิญหน้าด้วยหลักฐานดิจิทัลและ DNA เธอจึงยอมรับสารภาพ คดีปิด');
+  }else if(correctSuspect&&correctEvidence){
+    endGame(false,'คุณชี้ตัวชลิตาได้ถูกต้อง แต่หลักฐานที่เลือกยังไม่ได้รับการยืนยันจากการสอบสวน ศาลจึงไม่อาจลงโทษเธอจากข้อสันนิษฐานเพียงอย่างเดียว');
+  }else{
+    endGame(false,'คำพิพากษาผิดพลาด ชลิตาใช้ช่องว่างของหลักฐานลบข้อมูลส่วนที่เหลือและหลบหนีออกจากคฤหาสน์ ความจริงจึงถูกฝังอยู่หลังกระจกแตก');
+  }
+}
+function endGame(win,text){showScreen('endingScreen');document.getElementById('endingIcon').textContent=win?'⚖':'☠';document.getElementById('endingTitle').textContent=win?'เปิดโปงเงามืดสำเร็จ':'คำพิพากษาที่ผิดพลาด';document.getElementById('endingTitle').style.color=win?'#d6b26e':'#b91c1c';document.getElementById('endingText').textContent=text;const score=Math.max(0,state.hp)+state.clues.size*12+state.asked.size*2;document.getElementById('endingScore').innerHTML=`คะแนนการสืบสวน: <b>${score}</b><br>HP คงเหลือ ${state.hp} | หลักฐาน ${state.clues.size} ชิ้น | สอบสวน ${state.asked.size} คำถาม`}
+</script>
+</body>
+</html>
